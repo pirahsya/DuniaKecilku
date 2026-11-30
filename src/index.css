@@ -1,1 +1,149 @@
 @import "tailwindcss";
+
+@theme {
+  --font-kids: "Fredoka", ui-rounded, "Comic Sans MS", system-ui, -apple-system, sans-serif;
+  --color-ink-warm: #451a03;
+}
+
+@layer base {
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    font-family: var(--font-kids);
+    color: var(--color-ink-warm);
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 52%, #dcfce7 100%);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+/* Tombol taktil 3D ramah sentuhan anak & aksesibel keyboard */
+.btn-chunky {
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+  cursor: pointer;
+}
+
+.btn-chunky:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-2px);
+}
+
+.btn-chunky:active:not(:disabled) {
+  transform: translateY(4px) scale(0.98);
+}
+
+.btn-chunky:focus-visible {
+  outline: 4px solid #0284c7;
+  outline-offset: 3px;
+}
+
+.shadow-amber-3d {
+  box-shadow: 0 7px 0 #d97706, 0 10px 18px rgba(180, 83, 9, 0.2);
+}
+
+.shadow-amber-3d:active:not(:disabled) {
+  box-shadow: 0 2px 0 #d97706, 0 4px 8px rgba(180, 83, 9, 0.18);
+}
+
+.shadow-emerald-3d {
+  box-shadow: 0 7px 0 #15803d, 0 10px 18px rgba(21, 128, 61, 0.2);
+}
+
+.shadow-emerald-3d:active:not(:disabled) {
+  box-shadow: 0 2px 0 #15803d, 0 4px 8px rgba(21, 128, 61, 0.18);
+}
+
+.shadow-sky-3d {
+  box-shadow: 0 6px 0 #0284c7, 0 9px 16px rgba(2, 132, 199, 0.18);
+}
+
+.shadow-sky-3d:active:not(:disabled) {
+  box-shadow: 0 2px 0 #0284c7, 0 3px 6px rgba(2, 132, 199, 0.18);
+}
+
+.shadow-rose-3d {
+  box-shadow: 0 6px 0 #e11d48, 0 9px 16px rgba(225, 29, 72, 0.18);
+}
+
+.shadow-rose-3d:active:not(:disabled) {
+  box-shadow: 0 2px 0 #e11d48, 0 3px 6px rgba(225, 29, 72, 0.18);
+}
+
+.shadow-card-soft {
+  box-shadow: 0 8px 0 rgba(120, 90, 50, 0.12), 0 14px 24px rgba(69, 26, 3, 0.08);
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cloudDrift {
+
+  0%,
+  100% {
+    transform: translateX(-4%);
+  }
+
+  50% {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.anim-float {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.anim-cloud {
+  animation: cloudDrift 18s ease-in-out infinite;
+}
+
+.anim-pop {
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Menghormati preferensi pengguna terhadap pengurangan gerakan */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-chunky:hover:not(:disabled),
+  .btn-chunky:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,16 +1,47 @@
-function App() {
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AudioProvider } from './context/AudioProvider';
+import { SessionFlowProvider } from './context/SessionFlowProvider';
+import { CelebrationPage } from './pages/CelebrationPage';
+import { DigitalMaterialPage } from './pages/DigitalMaterialPage';
+import { HomePage } from './pages/HomePage';
+import { InteractiveQuizPage } from './pages/InteractiveQuizPage';
+import { RealWorldActivityPage } from './pages/RealWorldActivityPage';
+import { ThemesPage } from './pages/ThemesPage';
+
+export function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-sky-100">
-      <div className="rounded-2xl bg-white p-10 shadow-lg text-center">
-        <h1 className="text-4xl font-bold text-sky-600">
-          Dunia Kecilku
-        </h1>
-        <p className="mt-3 text-gray-600">
-          Tailwind CSS berhasil dikonfigurasi!
-        </p>
-      </div>
-    </div>
-  )
+    <AudioProvider>
+      <SessionFlowProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/tema" element={<ThemesPage />} />
+            <Route
+              path="/tema/:themeId/materi"
+              element={<DigitalMaterialPage />}
+            />
+            <Route
+              path="/tema/:themeId/main"
+              element={<InteractiveQuizPage mode="digital_quiz" />}
+            />
+            <Route
+              path="/tema/:themeId/eksplorasi"
+              element={<RealWorldActivityPage />}
+            />
+            <Route
+              path="/tema/:themeId/lanjutan"
+              element={<InteractiveQuizPage mode="follow_up" />}
+            />
+            <Route
+              path="/tema/:themeId/selesai"
+              element={<CelebrationPage />}
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </SessionFlowProvider>
+    </AudioProvider>
+  );
 }
 
-export default App
+export default App;
