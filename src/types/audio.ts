@@ -6,7 +6,12 @@ export type SfxId =
   | 'back'
   | 'correct'
   | 'gentleTry'
-  | 'fanfare';
+  | 'fanfare'
+  | 'kupu'
+  | 'lebah'
+  | 'semut'
+  | 'kepik'
+  | 'ulat';
 
 export interface AudioCue {
   key: string;

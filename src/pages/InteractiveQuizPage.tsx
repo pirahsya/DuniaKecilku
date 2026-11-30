@@ -1,20 +1,181 @@
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { ConfettiBurst } from '../components/activity/ConfettiBurst';
+import {
+  QuizOptionCard,
+  type OptionVisualState,
+} from '../components/activity/QuizOptionCard';
+import { StarProgressBar } from '../components/activity/StarProgressBar';
 import { AudioControlButton } from '../components/common/AudioControlButton';
-import { ChunkyButton } from '../components/common/ChunkyButton';
-import { BoboMascot } from '../components/mascot/BoboMascot';
+import { BoboMascot, type BoboMood } from '../components/mascot/BoboMascot';
 import { getThemeById } from '../data/themes';
+import { useAudio } from '../hooks/useAudio';
 import { useSessionFlow } from '../hooks/useSessionFlow';
 import { AppShellLayout } from '../layouts/AppShellLayout';
+import type { MaterialItem, QuizRound, ThemeDefinition } from '../types/theme';
 
 interface InteractiveQuizPageProps {
   mode: 'digital_quiz' | 'follow_up';
 }
 
+interface QuizRoundViewProps {
+  mode: 'digital_quiz' | 'follow_up';
+  theme: ThemeDefinition;
+  round: QuizRound;
+  roundIndex: number;
+  totalRounds: number;
+  onRoundComplete: () => void;
+}
+
+const PRAISE_KEYS = ['benar_1', 'benar_2', 'benar_3'] as const;
+const TRY_AGAIN_KEYS = ['coba_lagi_1', 'coba_lagi_2'] as const;
+
+function QuizRoundView({
+  mode,
+  theme,
+  round,
+  roundIndex,
+  totalRounds,
+  onRoundComplete,
+}: QuizRoundViewProps) {
+  const { playSfx, playNarration } = useAudio();
+  const [locked, setLocked] = useState(false);
+  const [boboMood, setBoboMood] = useState<BoboMood>('normal');
+  const [feedbackBanner, setFeedbackBanner] = useState<string | null>(null);
+  const [correctId, setCorrectId] = useState<string | null>(null);
+  const [wobbleId, setWobbleId] = useState<string | null>(null);
+  const [triedIds, setTriedIds] = useState<string[]>([]);
+
+  const advanceTimerRef = useRef<number | null>(null);
+  const wobbleTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current !== null) {
+        window.clearTimeout(advanceTimerRef.current);
+      }
+      if (wobbleTimerRef.current !== null) {
+        window.clearTimeout(wobbleTimerRef.current);
+      }
+    };
+  }, []);
+
+  const optionItems = round.optionIds
+    .map((id) => theme.materials.find((item) => item.id === id))
+    .filter((item): item is MaterialItem => Boolean(item));
+
+  const handleSelectOption = (selectedId: string) => {
+    if (locked) return;
+
+    if (selectedId === round.correctOptionId) {
+      setLocked(true);
+      setCorrectId(selectedId);
+      setWobbleId(null);
+      setBoboMood('excited');
+      setFeedbackBanner('Yeay, betul sekali! Hebat!');
+
+      playSfx('correct');
+      const praiseKey = PRAISE_KEYS[roundIndex % PRAISE_KEYS.length];
+      playNarration(praiseKey);
+
+      advanceTimerRef.current = window.setTimeout(() => {
+        advanceTimerRef.current = null;
+        onRoundComplete();
+      }, 1150);
+    } else {
+      setBoboMood('encourage');
+      setFeedbackBanner('Hampir benar! Yuk, coba lagi, ya!');
+      setTriedIds((prev) =>
+        prev.includes(selectedId) ? prev : [...prev, selectedId],
+      );
+
+      if (wobbleTimerRef.current !== null) {
+        window.clearTimeout(wobbleTimerRef.current);
+      }
+      setWobbleId(null);
+      window.requestAnimationFrame(() => {
+        setWobbleId(selectedId);
+      });
+      wobbleTimerRef.current = window.setTimeout(() => {
+        setWobbleId(null);
+        wobbleTimerRef.current = null;
+      }, 600);
+
+      playSfx('gentleTry');
+      const tryKey = TRY_AGAIN_KEYS[triedIds.length % TRY_AGAIN_KEYS.length];
+      playNarration(tryKey);
+    }
+  };
+
+  const getVisualState = (itemId: string): OptionVisualState => {
+    if (correctId === itemId) return 'correct';
+    if (wobbleId === itemId) return 'wobble';
+    if (triedIds.includes(itemId)) return 'tried';
+    return 'idle';
+  };
+
+  return (
+    <div className="w-full max-w-4xl flex flex-col items-center gap-4 sm:gap-6 anim-pop pb-6">
+      <ConfettiBurst active={Boolean(correctId)} />
+
+      <StarProgressBar
+        total={totalRounds}
+        completedCount={correctId ? roundIndex + 1 : roundIndex}
+      />
+
+      {/* Kartu pertanyaan Bobo + tombol audio */}
+      <div className="w-full max-w-2xl bg-white/95 border-4 border-sky-300 rounded-[2rem] p-4 sm:p-5 shadow-card-soft flex flex-col sm:flex-row items-center gap-4">
+        <BoboMascot
+          mood={boboMood}
+          sizeClass="w-24 h-24 sm:w-28 sm:h-28 shrink-0"
+        />
+
+        <div className="flex-1 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+            <span className="text-xs font-bold px-3 py-0.5 rounded-full bg-sky-100 text-sky-900">
+              {mode === 'follow_up' ? 'Aktivitas Lanjutan' : 'Permainan Digital'} •{' '}
+              {roundIndex + 1}/{totalRounds}
+            </span>
+            {mode === 'follow_up' && round.clueLabel && (
+              <span className="text-xs font-semibold px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                {round.clueLabel}
+              </span>
+            )}
+          </div>
+
+          <h1 className="text-xl sm:text-3xl font-bold text-amber-950 leading-snug">
+            {feedbackBanner ?? round.promptHint}
+          </h1>
+        </div>
+
+        <AudioControlButton
+          cueKey={round.audioKey}
+          themeId={theme.id}
+          label="Dengarkan pertanyaan"
+          sizeClass="w-14 h-14 sm:w-16 sm:h-16 shrink-0"
+        />
+      </div>
+
+      {/* Pilihan Gambar Besar Ramah Sentuhan */}
+      <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        {optionItems.map((item) => (
+          <QuizOptionCard
+            key={item.id}
+            item={item}
+            visualState={getVisualState(item.id)}
+            disabled={locked}
+            onSelect={handleSelectOption}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
- * Kerangka halaman aktivitas interaktif berbasis pilihan untuk:
+ * Halaman aktivitas interaktif berbasis pilihan untuk:
  * 1) Permainan Digital (/tema/:themeId/main)
  * 2) Aktivitas Lanjutan (/tema/:themeId/lanjutan)
- * Logika permainan lengkap akan diisi setelah konten dan ilustrasi final disetujui.
  */
 export function InteractiveQuizPage({ mode }: InteractiveQuizPageProps) {
   const { themeId } = useParams<{ themeId: string }>();
@@ -46,7 +207,7 @@ export function InteractiveQuizPage({ mode }: InteractiveQuizPageProps) {
 
   const setIndex = isFollowUp ? setFollowUpIndex : setDigitalQuizIndex;
 
-  const handleAdvance = () => {
+  const handleRoundComplete = () => {
     if (safeIndex < totalRounds - 1) {
       setIndex(theme.id, safeIndex + 1);
     } else {
@@ -61,60 +222,17 @@ export function InteractiveQuizPage({ mode }: InteractiveQuizPageProps) {
       backTo={backTo}
       audioCueKey={currentRound ? currentRound.audioKey : theme.introAudioKey}
     >
-      <section className="w-full max-w-4xl flex flex-col items-center gap-5 anim-pop pb-6">
-        <div className="bg-white/90 px-5 py-2 rounded-full border-4 border-amber-300 shadow-sm text-sm font-bold text-amber-900">
-          {section.title} • Ronde {safeIndex + 1} dari {Math.max(1, totalRounds)}
-        </div>
-
-        <div className="w-full max-w-2xl bg-white/95 border-4 border-sky-300 rounded-[2rem] p-5 shadow-card-soft flex flex-col sm:flex-row items-center gap-4">
-          <BoboMascot mood="normal" sizeClass="w-24 h-24 shrink-0" />
-          <div className="flex-1 text-center sm:text-left">
-            <h1 className="text-2xl sm:text-3xl font-bold text-amber-950">
-              {section.title}
-            </h1>
-            <p className="mt-1 text-sm sm:text-base text-amber-900/85">
-              {currentRound?.promptHint}
-            </p>
-            {isFollowUp && currentRound?.clueLabel && (
-              <div className="mt-2 inline-block bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold px-3 py-1 rounded-full">
-                {currentRound.clueLabel}
-              </div>
-            )}
-          </div>
-          {currentRound && (
-            <AudioControlButton
-              cueKey={currentRound.audioKey}
-              themeId={theme.id}
-              label="Dengarkan pertanyaan"
-            />
-          )}
-        </div>
-
-        {/* Kerangka pilihan jawaban (placeholder UI) */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
-          {(currentRound?.optionIds ?? []).map((optionId, idx) => (
-            <div
-              key={optionId}
-              className="bg-white/90 border-4 border-dashed border-amber-300 rounded-[1.8rem] p-6 flex flex-col items-center justify-center gap-2 text-center min-h-[140px]"
-            >
-              <span className="text-base font-bold text-amber-950">
-                Slot Pilihan {idx + 1}
-              </span>
-              <span className="text-xs text-amber-800/75">
-                ID referensi: {optionId}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <ChunkyButton
-          tone="emerald"
-          onClick={handleAdvance}
-          className="px-8 py-4 text-xl"
-        >
-          {isFollowUp ? 'Lanjut ke Penutup' : 'Lanjut ke Aktivitas Nyata'}
-        </ChunkyButton>
-      </section>
+      {currentRound && (
+        <QuizRoundView
+          key={`${mode}-${theme.id}-${currentRound.id}`}
+          mode={mode}
+          theme={theme}
+          round={currentRound}
+          roundIndex={safeIndex}
+          totalRounds={totalRounds}
+          onRoundComplete={handleRoundComplete}
+        />
+      )}
     </AppShellLayout>
   );
 }

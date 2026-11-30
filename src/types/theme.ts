@@ -3,6 +3,18 @@ import type { AudioCueMap, SfxId } from './audio';
 export type ThemeAvailabilityStatus = 'active' | 'coming_soon';
 export type ThemeApprovalStatus = 'pending_review' | 'approved';
 
+export type IllustrationId =
+  | 'insect_kupu'
+  | 'insect_lebah'
+  | 'insect_semut'
+  | 'insect_kepik'
+  | 'insect_ulat'
+  | 'theme_serangga'
+  | 'theme_tubuhku'
+  | 'theme_hewan'
+  | 'theme_makanan'
+  | 'theme_rumah';
+
 export interface ThemeAccentTokens {
   cardBgClass: string;
   cardBorderClass: string;
@@ -12,9 +24,14 @@ export interface ThemeAccentTokens {
 export interface MaterialItem {
   id: string;
   label: string;
-  placeholderCaption: string;
+  /** Kalimat pendek ramah anak (1 kalimat singkat, bukan paragraf) */
+  shortSentence: string;
+  illustrationId: IllustrationId;
   audioKey: string;
   sfxId?: SfxId;
+  cardBgClass: string;
+  cardBorderClass: string;
+  badgeBgClass: string;
 }
 
 export interface QuizRound {
@@ -55,6 +72,7 @@ export interface ThemeDefinition {
   /** Menandai apakah tema & materinya sudah mendapat validasi final guru/klien */
   approvalStatus: ThemeApprovalStatus;
   shortDescription: string;
+  previewIllustrationId: IllustrationId;
   activityHighlights: string[];
   accent: ThemeAccentTokens;
   introAudioKey: string;

@@ -5,6 +5,7 @@ import { BoboMascot } from '../components/mascot/BoboMascot';
 import { ThemeCard } from '../components/theme/ThemeCard';
 import { ThemeIntroPanel } from '../components/theme/ThemeIntroPanel';
 import { THEMES } from '../data/themes';
+import { useAudio } from '../hooks/useAudio';
 import { useSessionFlow } from '../hooks/useSessionFlow';
 import { AppShellLayout } from '../layouts/AppShellLayout';
 import type { ThemeDefinition } from '../types/theme';
@@ -12,15 +13,25 @@ import type { ThemeDefinition } from '../types/theme';
 export function ThemesPage() {
   const navigate = useNavigate();
   const { startTheme } = useSessionFlow();
+  const { playSfx, playNarration } = useAudio();
   const [selectedTheme, setSelectedTheme] = useState<ThemeDefinition | null>(null);
+  const [comingSoonHintId, setComingSoonHintId] = useState<string | null>(null);
 
   const handleSelectTheme = (theme: ThemeDefinition) => {
-    if (theme.status !== 'active') return;
+    if (theme.status !== 'active') {
+      playSfx('gentleTry');
+      playNarration('tema_segera');
+      setComingSoonHintId(theme.id);
+      return;
+    }
+    playSfx('pop');
+    setComingSoonHintId(null);
     setSelectedTheme(theme);
   };
 
   const handleStartSelectedTheme = () => {
     if (!selectedTheme) return;
+    playSfx('next');
     startTheme(selectedTheme.id);
     navigate(`/tema/${selectedTheme.id}/materi`);
   };
@@ -32,17 +43,37 @@ export function ThemesPage() {
       audioCueKey={selectedTheme ? selectedTheme.introAudioKey : 'pilih_tema'}
       themeId={selectedTheme?.id}
     >
-      <section className="w-full flex flex-col items-center gap-6 anim-pop pb-6">
+      <section className="w-full flex flex-col items-center gap-5 sm:gap-6 anim-pop pb-6">
         <div className="flex items-center gap-3 sm:gap-4 bg-white/95 px-5 py-3 rounded-full border-4 border-amber-300 shadow-card-soft">
           <BoboMascot mood="normal" sizeClass="w-16 h-16 sm:w-20 sm:h-20 shrink-0" />
           <h1 className="text-2xl sm:text-3xl font-bold text-amber-950">
-            Pilih Tema Belajar
+            Pilih Dunia!
           </h1>
           <AudioControlButton
             cueKey={selectedTheme ? selectedTheme.introAudioKey : 'pilih_tema'}
             themeId={selectedTheme?.id}
             label="Dengarkan ajakan pilih tema"
           />
+        </div>
+
+        {comingSoonHintId && (
+          <div
+            role="status"
+            className="bg-amber-100 border-2 border-amber-300 text-amber-950 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold shadow-xs anim-pop"
+          >
+            Tema ini segera hadir! Yuk, coba Dunia Serangga dulu.
+          </div>
+        )}
+
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {THEMES.map((theme) => (
+            <ThemeCard
+              key={theme.id}
+              theme={theme}
+              isSelected={selectedTheme?.id === theme.id}
+              onSelect={handleSelectTheme}
+            />
+          ))}
         </div>
 
         {selectedTheme && (
@@ -52,18 +83,6 @@ export function ThemesPage() {
             onClose={() => setSelectedTheme(null)}
           />
         )}
-
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center">
-          {THEMES.map((theme) => (
-            <div key={theme.id} className="w-full max-w-sm">
-              <ThemeCard
-                theme={theme}
-                isSelected={selectedTheme?.id === theme.id}
-                onSelect={handleSelectTheme}
-              />
-            </div>
-          ))}
-        </div>
       </section>
     </AppShellLayout>
   );
