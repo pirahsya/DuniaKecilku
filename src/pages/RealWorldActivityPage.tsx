@@ -71,7 +71,7 @@ export function RealWorldActivityPage() {
           <button
             type="button"
             onClick={handleTapBanner}
-            aria-label="Lihat ilustrasi mengamati lingkungan dari jarak aman"
+            aria-label={`Dengarkan pengantar aktivitas ${activity.title}`}
             className="w-full flex justify-center rounded-3xl focus-visible:outline-4 focus-visible:outline-sky-600 focus-visible:outline-offset-4 cursor-pointer"
           >
             <IllustrationRenderer id={activity.bannerIllustrationId} />

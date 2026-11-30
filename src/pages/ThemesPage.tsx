@@ -44,7 +44,7 @@ export function ThemesPage() {
       themeId={selectedTheme?.id}
     >
       <section className="w-full flex flex-col items-center gap-5 sm:gap-6 anim-pop pb-6">
-        <div className="flex items-center gap-3 sm:gap-4 bg-white/95 px-5 py-3 rounded-full border-4 border-amber-300 shadow-card-soft">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-white/95 px-5 py-3 rounded-full border-4 border-amber-300 shadow-card-soft">
           <BoboMascot mood="normal" sizeClass="w-16 h-16 sm:w-20 sm:h-20 shrink-0" />
           <h1 className="text-2xl sm:text-3xl font-bold text-amber-950">
             Pilih Dunia!
@@ -62,7 +62,7 @@ export function ThemesPage() {
             aria-live="polite"
             className="bg-amber-100 border-2 border-amber-300 text-amber-950 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold shadow-xs anim-pop text-center"
           >
-            Tema ini segera hadir! Yuk, coba Dunia Serangga dulu.
+            Tema ini segera hadir! Yuk, pilih tema yang sudah siap dulu.
           </div>
         )}
 

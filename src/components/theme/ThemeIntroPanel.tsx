@@ -77,7 +77,9 @@ export function ThemeIntroPanel({
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-4 bg-lime-50/80 border-2 border-lime-300 rounded-2xl p-4">
+        <div
+          className={`flex flex-col sm:flex-row items-center gap-4 border-2 rounded-2xl p-4 ${theme.accent.cardBgClass} ${theme.accent.cardBorderClass}`}
+        >
           <IllustrationRenderer
             id={theme.previewIllustrationId}
             className="w-32 h-24 sm:w-36 sm:h-28 shrink-0"

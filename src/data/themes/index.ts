@@ -1,83 +1,22 @@
 import type { AudioCueMap } from '../../types/audio';
-import type { IllustrationId, ThemeDefinition } from '../../types/theme';
+import type { ThemeDefinition } from '../../types/theme';
+import { cultureDraftTheme } from './cultureDraft';
+import { healthyFoodDraftTheme } from './healthyFoodDraft';
 import { insectsDraftTheme } from './insectsDraft';
-
-function createComingSoonTheme(
-  id: string,
-  title: string,
-  shortDescription: string,
-  previewIllustrationId: IllustrationId,
-  cardBgClass: string,
-  cardBorderClass: string,
-): ThemeDefinition {
-  return {
-    id,
-    title,
-    status: 'coming_soon',
-    approvalStatus: 'pending_review',
-    shortDescription,
-    previewIllustrationId,
-    activityHighlights: [],
-    accent: {
-      cardBgClass,
-      cardBorderClass,
-      badgeBgClass: 'bg-slate-400',
-    },
-    introAudioKey: 'tema_segera',
-    materials: [],
-    digitalQuiz: { title: '', rounds: [] },
-    realWorldActivity: {
-      title: '',
-      introAudioKey: 'tema_segera',
-      safetyNote: '',
-      offlineGuidance:
-        'Letakkan layar sejenak saat melakukan aktivitas nyata di lingkungan sekitar bersama pendamping.',
-      steps: [],
-    },
-    followUpActivity: { title: '', rounds: [] },
-    audioCues: {},
-  };
-}
+import { selfBodyDraftTheme } from './selfBodyDraft';
+import { socialEnvDraftTheme } from './socialEnvDraft';
 
 /**
  * Registry tema terpusat.
- * Tema aktif pertama ("Dunia Serangga") berstatus kandidat/draft demonstrasi.
- * Tema bertanda coming_soon merepresentasikan daftar pratinjau pada mockup.
+ * Seluruh tema (T1–T4 beserta tema contoh Dunia Serangga) aktif digunakan
+ * melalui komponen data-driven yang sama, dengan status approval 'pending_review'.
  */
 export const THEMES: ThemeDefinition[] = [
+  selfBodyDraftTheme,
+  socialEnvDraftTheme,
+  cultureDraftTheme,
+  healthyFoodDraftTheme,
   insectsDraftTheme,
-  createComingSoonTheme(
-    'tubuhku',
-    'Tubuhku',
-    'Mengenal bagian tubuh dan cara merawat diri.',
-    'theme_tubuhku',
-    'bg-amber-50',
-    'border-amber-300',
-  ),
-  createComingSoonTheme(
-    'hewan',
-    'Hewan Sekitarku',
-    'Mengenal hewan yang hidup di lingkungan sekitar.',
-    'theme_hewan',
-    'bg-sky-50',
-    'border-sky-300',
-  ),
-  createComingSoonTheme(
-    'makanan',
-    'Makanan Sehat',
-    'Mengenal buah, sayur, dan makanan bergizi.',
-    'theme_makanan',
-    'bg-pink-50',
-    'border-pink-300',
-  ),
-  createComingSoonTheme(
-    'rumah',
-    'Rumahku',
-    'Mengenal ruangan dan benda di dalam rumah.',
-    'theme_rumah',
-    'bg-indigo-50',
-    'border-indigo-300',
-  ),
 ];
 
 export const COMMON_AUDIO_CUES: AudioCueMap = {
