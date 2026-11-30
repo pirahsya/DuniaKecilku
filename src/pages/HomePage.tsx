@@ -23,7 +23,7 @@ export function HomePage() {
   return (
     <AppShellLayout stage="home" audioCueKey="beranda">
       <section className="w-full max-w-2xl flex flex-col items-center text-center gap-5 sm:gap-6 anim-pop py-3">
-        <div className="flex items-center gap-3 bg-white/95 px-6 py-3 rounded-full border-4 border-amber-300 shadow-card-soft">
+        <div className="flex flex-wrap items-center justify-center gap-3 bg-white/95 px-4 sm:px-6 py-3 rounded-full border-4 border-amber-300 shadow-card-soft">
           <AudioControlButton cueKey="beranda" label="Dengarkan sapaan Bobo" />
           <h1 className="text-3xl sm:text-5xl font-bold text-amber-950">
             Halo, teman!

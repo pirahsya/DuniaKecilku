@@ -54,6 +54,7 @@ export function RealWorldActivityPage() {
             cueKey={activity.introAudioKey}
             themeId={theme.id}
             label="Dengarkan instruksi aktivitas nyata"
+            showStatusLabel
           />
           <h1 className="text-2xl sm:text-3xl font-bold text-emerald-950">
             {activity.title}!
@@ -102,7 +103,7 @@ export function RealWorldActivityPage() {
         </div>
 
         {/* 4 Kartu Langkah Interaktif */}
-        <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {activity.steps.map((step) => (
             <RealWorldStepCard
               key={step.id}

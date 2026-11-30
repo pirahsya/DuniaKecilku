@@ -1,5 +1,7 @@
 export type NarrationMode = 'placeholder' | 'mp3';
 
+export type NarrationStatus = 'idle' | 'playing' | 'paused' | 'unavailable';
+
 export type SfxId =
   | 'pop'
   | 'next'
@@ -29,6 +31,7 @@ export type AudioCueMap = Record<string, AudioCue>;
 
 export interface AudioStateSnapshot {
   narrationMode: NarrationMode;
+  narrationStatus: NarrationStatus;
   isSpeaking: boolean;
   activeCueKey: string | null;
   isBgmEnabled: boolean;

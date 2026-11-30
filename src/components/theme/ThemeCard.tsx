@@ -22,7 +22,7 @@ export function ThemeCard({ theme, isSelected, onSelect }: ThemeCardProps) {
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <span
           className={`text-xs font-bold px-3 py-1 rounded-full text-white shadow-xs ${
-            isAvailable ? theme.accent.badgeBgClass : 'bg-slate-400'
+            isAvailable ? 'bg-emerald-600' : 'bg-slate-600'
           }`}
         >
           {isAvailable ? 'Ayo main!' : 'Segera'}

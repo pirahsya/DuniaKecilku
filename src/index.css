@@ -314,6 +314,10 @@
     transition-duration: 0.01ms !important;
   }
 
+  .anim-confetti {
+    display: none;
+  }
+
   .btn-chunky:hover:not(:disabled),
   .btn-chunky:active:not(:disabled) {
     transform: none;

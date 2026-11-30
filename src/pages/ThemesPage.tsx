@@ -59,7 +59,8 @@ export function ThemesPage() {
         {comingSoonHintId && (
           <div
             role="status"
-            className="bg-amber-100 border-2 border-amber-300 text-amber-950 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold shadow-xs anim-pop"
+            aria-live="polite"
+            className="bg-amber-100 border-2 border-amber-300 text-amber-950 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold shadow-xs anim-pop text-center"
           >
             Tema ini segera hadir! Yuk, coba Dunia Serangga dulu.
           </div>

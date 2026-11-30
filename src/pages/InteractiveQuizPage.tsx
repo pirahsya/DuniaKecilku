@@ -161,7 +161,10 @@ function QuizRoundView({
             )}
           </div>
 
-          <h1 className="text-xl sm:text-3xl font-bold text-amber-950 leading-snug">
+          <h1
+            aria-live="polite"
+            className="text-xl sm:text-3xl font-bold text-amber-950 leading-snug"
+          >
             {feedbackBanner ?? round.promptHint}
           </h1>
         </div>
@@ -170,7 +173,8 @@ function QuizRoundView({
           cueKey={round.audioKey}
           themeId={theme.id}
           label="Dengarkan pertanyaan"
-          sizeClass="w-14 h-14 sm:w-16 sm:h-16 shrink-0"
+          sizeClass="w-14 h-14 sm:w-16 sm:h-16"
+          showStatusLabel
         />
       </div>
 

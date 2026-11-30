@@ -144,11 +144,12 @@ export function DigitalMaterialPage() {
                 themeId={theme.id}
                 label={`Dengarkan ${currentItem.label}`}
                 sizeClass="w-14 h-14 sm:w-16 sm:h-16"
+                showStatusLabel
               />
               <div
                 className={`bg-white px-6 sm:px-8 py-2.5 rounded-full border-4 shadow-sm ${currentItem.cardBorderClass}`}
               >
-                <h1 className="text-3xl sm:text-4xl font-bold text-amber-950">
+                <h1 className="text-2xl sm:text-4xl font-bold text-amber-950">
                   {currentItem.label}
                 </h1>
               </div>
@@ -168,13 +169,13 @@ export function DigitalMaterialPage() {
         )}
 
         {/* Navigasi Halaman Buku */}
-        <div className="w-full flex items-center justify-between gap-4">
+        <div className="w-full flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <ChunkyButton
             tone="amber"
             disabled={isFirst}
             onClick={() => handleGoIndex(currentIndex - 1, 'prev')}
             aria-label="Materi sebelumnya"
-            className="px-6 py-3.5 text-lg sm:text-xl"
+            className="px-5 sm:px-6 py-3.5 text-base sm:text-xl"
           >
             Sebelumnya
           </ChunkyButton>
@@ -183,7 +184,7 @@ export function DigitalMaterialPage() {
             <ChunkyButton
               tone="emerald"
               onClick={handleStartQuiz}
-              className="flex-1 max-w-xs py-3.5 px-6 text-xl sm:text-2xl gap-2"
+              className="flex-1 min-w-[160px] max-w-xs py-3.5 px-6 text-lg sm:text-2xl gap-2"
             >
               <span>Ayo main!</span>
             </ChunkyButton>
@@ -192,7 +193,7 @@ export function DigitalMaterialPage() {
               tone="sky"
               onClick={() => handleGoIndex(currentIndex + 1, 'next')}
               aria-label="Materi berikutnya"
-              className="flex-1 max-w-xs py-3.5 px-6 text-xl sm:text-2xl"
+              className="flex-1 min-w-[160px] max-w-xs py-3.5 px-6 text-lg sm:text-2xl"
             >
               Lanjut
             </ChunkyButton>

@@ -54,7 +54,7 @@ export function CelebrationPage() {
       <section className="w-full max-w-2xl bg-white/95 border-[5px] border-amber-300 rounded-[2.5rem] p-6 sm:p-10 shadow-card-soft flex flex-col items-center text-center gap-5 anim-pop">
         <StarProgressBar total={3} completedCount={3} />
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <h1 className="text-3xl sm:text-5xl font-bold text-amber-950">
             Hebat sekali!
           </h1>

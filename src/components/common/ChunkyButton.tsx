@@ -9,9 +9,9 @@ interface ChunkyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const TONE_CLASSES: Record<ButtonTone, string> = {
   amber: 'bg-amber-400 text-amber-950 border-white shadow-amber-3d',
-  emerald: 'bg-emerald-500 text-white border-white shadow-emerald-3d',
-  sky: 'bg-sky-500 text-white border-white shadow-sky-3d',
-  rose: 'bg-rose-400 text-white border-white shadow-rose-3d',
+  emerald: 'bg-emerald-600 text-white border-white shadow-emerald-3d',
+  sky: 'bg-sky-600 text-white border-white shadow-sky-3d',
+  rose: 'bg-rose-600 text-white border-white shadow-rose-3d',
   neutral: 'bg-white text-amber-950 border-amber-300 shadow-card-soft',
 };
 
