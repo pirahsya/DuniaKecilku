@@ -7,6 +7,7 @@ import {
 } from '../components/activity/QuizOptionCard';
 import { StarProgressBar } from '../components/activity/StarProgressBar';
 import { AudioControlButton } from '../components/common/AudioControlButton';
+import { IllustrationRenderer } from '../components/common/IllustrationRenderer';
 import { BoboMascot, type BoboMood } from '../components/mascot/BoboMascot';
 import { getThemeById } from '../data/themes';
 import { useAudio } from '../hooks/useAudio';
@@ -74,7 +75,11 @@ function QuizRoundView({
       setBoboMood('excited');
       setFeedbackBanner('Yeay, betul sekali! Hebat!');
 
-      playSfx('correct');
+      playSfx(
+        mode === 'follow_up' && roundIndex === totalRounds - 1
+          ? 'fanfare'
+          : 'correct',
+      );
       const praiseKey = PRAISE_KEYS[roundIndex % PRAISE_KEYS.length];
       playNarration(praiseKey);
 
@@ -123,12 +128,25 @@ function QuizRoundView({
         completedCount={correctId ? roundIndex + 1 : roundIndex}
       />
 
-      {/* Kartu pertanyaan Bobo + tombol audio */}
+      {/* Kartu pertanyaan Bobo + petunjuk visual (untuk aktivitas lanjutan) + tombol audio */}
       <div className="w-full max-w-2xl bg-white/95 border-4 border-sky-300 rounded-[2rem] p-4 sm:p-5 shadow-card-soft flex flex-col sm:flex-row items-center gap-4">
-        <BoboMascot
-          mood={boboMood}
-          sizeClass="w-24 h-24 sm:w-28 sm:h-28 shrink-0"
-        />
+        {mode === 'follow_up' && round.clueIllustrationId ? (
+          <div className="flex items-center gap-3 shrink-0">
+            <IllustrationRenderer
+              id={round.clueIllustrationId}
+              className="w-28 h-24 sm:w-36 sm:h-28"
+            />
+            <BoboMascot
+              mood={boboMood}
+              sizeClass="w-16 h-16 sm:w-20 sm:h-20 shrink-0"
+            />
+          </div>
+        ) : (
+          <BoboMascot
+            mood={boboMood}
+            sizeClass="w-24 h-24 sm:w-28 sm:h-28 shrink-0"
+          />
+        )}
 
         <div className="flex-1 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">

@@ -122,14 +122,20 @@ export const insectsDraftTheme: ThemeDefinition = {
   realWorldActivity: {
     title: 'Mencari Serangga',
     introAudioKey: 'nyata_intro',
+    bannerIllustrationId: 'rw_banner',
     safetyNote:
-      'Dampingi anak saat mengamati lingkungan sekitar. Lihat dari jarak aman dan jangan memegang serangga.',
+      'Dampingi anak saat mengamati lingkungan sekitar. Lihat dari jarak aman dan jangan menyentuh atau menangkap serangga.',
+    offlineGuidance:
+      'Letakkan layar sejenak! Kegiatan ini dilakukan langsung di luar atau di sekitar rumah/sekolah, lalu kembali lagi ya.',
     steps: [
       {
         id: 'step-1',
         stepNumber: 1,
         label: 'Lihat taman',
         instructionSummary: 'Jalan-jalan ke taman atau halaman bersama pendamping.',
+        illustrationId: 'rw_step_1',
+        cardBgClass: 'bg-sky-50',
+        cardBorderClass: 'border-sky-300',
         audioKey: 'nyata_step1',
       },
       {
@@ -137,6 +143,9 @@ export const insectsDraftTheme: ThemeDefinition = {
         stepNumber: 2,
         label: 'Jarak aman',
         instructionSummary: 'Amati serangga dari jauh saja, jangan dipegang.',
+        illustrationId: 'rw_step_2',
+        cardBgClass: 'bg-emerald-50',
+        cardBorderClass: 'border-emerald-300',
         audioKey: 'nyata_step2',
       },
       {
@@ -144,6 +153,9 @@ export const insectsDraftTheme: ThemeDefinition = {
         stepNumber: 3,
         label: 'Lihat warna',
         instructionSummary: 'Perhatikan warnanya dan apakah ada sayapnya.',
+        illustrationId: 'rw_step_3',
+        cardBgClass: 'bg-amber-50',
+        cardBorderClass: 'border-amber-300',
         audioKey: 'nyata_step3',
       },
       {
@@ -151,6 +163,9 @@ export const insectsDraftTheme: ThemeDefinition = {
         stepNumber: 4,
         label: 'Ceritakan!',
         instructionSummary: 'Ceritakan kepada orang tua atau guru apa yang kamu lihat.',
+        illustrationId: 'rw_step_4',
+        cardBgClass: 'bg-pink-50',
+        cardBorderClass: 'border-pink-300',
         audioKey: 'nyata_step4',
       },
     ],
@@ -162,7 +177,8 @@ export const insectsDraftTheme: ThemeDefinition = {
       {
         id: 'fu-1',
         promptHint: 'Siapa ya yang suka terbang ke bunga?',
-        clueLabel: 'Petunjuk: Bunga cantik',
+        clueLabel: 'Bunga cantik',
+        clueIllustrationId: 'clue_bunga',
         audioKey: 'game2_q1',
         correctOptionId: 'kupu',
         optionIds: ['kupu', 'semut', 'ulat'],
@@ -170,7 +186,8 @@ export const insectsDraftTheme: ThemeDefinition = {
       {
         id: 'fu-2',
         promptHint: 'Siapa ya yang suka makan daun?',
-        clueLabel: 'Petunjuk: Daun hijau',
+        clueLabel: 'Daun hijau',
+        clueIllustrationId: 'clue_daun',
         audioKey: 'game2_q2',
         correctOptionId: 'ulat',
         optionIds: ['lebah', 'ulat', 'kepik'],
@@ -178,7 +195,8 @@ export const insectsDraftTheme: ThemeDefinition = {
       {
         id: 'fu-3',
         promptHint: 'Siapa ya yang suka jalan berbaris?',
-        clueLabel: 'Petunjuk: Jalan di tanah',
+        clueLabel: 'Jalan di tanah',
+        clueIllustrationId: 'clue_tanah',
         audioKey: 'game2_q3',
         correctOptionId: 'semut',
         optionIds: ['semut', 'kupu', 'lebah'],

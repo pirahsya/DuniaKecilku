@@ -30,6 +30,8 @@ function createComingSoonTheme(
       title: '',
       introAudioKey: 'tema_segera',
       safetyNote: '',
+      offlineGuidance:
+        'Letakkan layar sejenak saat melakukan aktivitas nyata di lingkungan sekitar bersama pendamping.',
       steps: [],
     },
     followUpActivity: { title: '', rounds: [] },

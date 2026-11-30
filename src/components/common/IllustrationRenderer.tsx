@@ -1,10 +1,23 @@
 import {
+  FlowerClueIllustration,
+  GoldMedalIllustration,
+  LeafClueIllustration,
+  SoilClueIllustration,
+} from '../../assets/illustrations/habitatIllustrations';
+import {
   AntIllustration,
   BeeIllustration,
   ButterflyIllustration,
   CaterpillarIllustration,
   LadybugIllustration,
 } from '../../assets/illustrations/insectIllustrations';
+import {
+  RealWorldBannerIllustration,
+  StepGardenIllustration,
+  StepObserveColorsIllustration,
+  StepSafeDistanceIllustration,
+  StepShareStoryIllustration,
+} from '../../assets/illustrations/realWorldIllustrations';
 import {
   AnimalsThemePreview,
   BodyThemePreview,
@@ -45,5 +58,23 @@ export function IllustrationRenderer({ id, className }: IllustrationRendererProp
       return <FoodThemePreview className={className} />;
     case 'theme_rumah':
       return <HomeThemePreview className={className} />;
+    case 'rw_banner':
+      return <RealWorldBannerIllustration className={className} />;
+    case 'rw_step_1':
+      return <StepGardenIllustration className={className} />;
+    case 'rw_step_2':
+      return <StepSafeDistanceIllustration className={className} />;
+    case 'rw_step_3':
+      return <StepObserveColorsIllustration className={className} />;
+    case 'rw_step_4':
+      return <StepShareStoryIllustration className={className} />;
+    case 'clue_bunga':
+      return <FlowerClueIllustration className={className} />;
+    case 'clue_daun':
+      return <LeafClueIllustration className={className} />;
+    case 'clue_tanah':
+      return <SoilClueIllustration className={className} />;
+    case 'medal_gold':
+      return <GoldMedalIllustration className={className} />;
   }
 }

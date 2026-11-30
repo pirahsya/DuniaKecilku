@@ -13,7 +13,16 @@ export type IllustrationId =
   | 'theme_tubuhku'
   | 'theme_hewan'
   | 'theme_makanan'
-  | 'theme_rumah';
+  | 'theme_rumah'
+  | 'rw_banner'
+  | 'rw_step_1'
+  | 'rw_step_2'
+  | 'rw_step_3'
+  | 'rw_step_4'
+  | 'clue_bunga'
+  | 'clue_daun'
+  | 'clue_tanah'
+  | 'medal_gold';
 
 export interface ThemeAccentTokens {
   cardBgClass: string;
@@ -42,6 +51,7 @@ export interface QuizRound {
   optionIds: string[];
   /** Opsional untuk tahap penguatan yang memakai petunjuk visual konteks/habitat */
   clueLabel?: string;
+  clueIllustrationId?: IllustrationId;
 }
 
 export interface QuizSectionConfig {
@@ -55,13 +65,18 @@ export interface RealWorldStep {
   stepNumber: number;
   label: string;
   instructionSummary: string;
+  illustrationId?: IllustrationId;
+  cardBgClass?: string;
+  cardBorderClass?: string;
   audioKey: string;
 }
 
 export interface RealWorldSectionConfig {
   title: string;
   introAudioKey: string;
+  bannerIllustrationId?: IllustrationId;
   safetyNote: string;
+  offlineGuidance: string;
   steps: RealWorldStep[];
 }
 
